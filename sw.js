@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khair-el-dar-v2';
+const CACHE_NAME = 'khair-el-dar-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -40,19 +40,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) {
-        fetch(event.request)
-          .then((response) => {
-            if (response && response.ok) {
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone()));
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
-      return fetch(event.request)
+  const isCodeOrDoc =
+    event.request.mode === 'navigate' ||
+    /\.(html|css|js|json)(\?.*)?$/i.test(url.pathname) ||
+    url.pathname.endsWith('/');
+
+  if (isCodeOrDoc) {
+    event.respondWith(
+      fetch(event.request)
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
@@ -60,7 +55,21 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      });
     })
   );
 });

@@ -22,6 +22,34 @@
   --radius-lg: 22px;
   --header-h: 68px;
   --bottom-nav-h: 66px;
+  --header-bg: rgba(250, 246, 240, 0.94);
+  --bottom-nav-bg: rgba(255, 255, 255, 0.96);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191613;
+    --surface: #24201B;
+    --surface-warm: #2F2923;
+    --surface-hover: #3B342C;
+    --ink: #F4EEE5;
+    --muted: #B8AD9F;
+    --border: #3B342C;
+    --primary: #4A7D54;
+    --primary-hover: #3B6644;
+    --primary-soft: rgba(74, 125, 84, 0.22);
+    --accent: #D4723C;
+    --accent-soft: rgba(212, 114, 60, 0.18);
+    --success: #5CB07A;
+    --danger: #E07468;
+    --danger-soft: rgba(224, 116, 104, 0.16);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 54px rgba(0, 0, 0, 0.56);
+    --header-bg: rgba(25, 22, 19, 0.92);
+    --bottom-nav-bg: rgba(30, 26, 22, 0.96);
+  }
 }
 
 *, *::before, *::after {
@@ -80,7 +108,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 246, 240, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   height: var(--header-h);
@@ -171,11 +199,17 @@ button {
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--primary);
+  text-decoration: none;
   transition: background-color 0.2s, transform 0.15s;
 }
 
 .icon-btn:hover {
   background: var(--surface-warm);
+}
+
+.install-label-short {
+  display: inline;
+  font-size: 0.84rem;
 }
 
 .install-label {
@@ -287,7 +321,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  column-gap: 10px;
+  row-gap: 6px;
   font-size: 0.85rem;
   color: var(--primary);
   font-weight: 700;
@@ -296,6 +331,7 @@ button {
 
 .trust-row .dot {
   color: var(--accent);
+  display: none;
 }
 
 .hero-media {
@@ -321,6 +357,7 @@ button {
   border-radius: 12px;
   font-weight: 700;
   font-size: 0.95rem;
+  text-decoration: none;
   transition: background-color 0.2s, transform 0.14s, border-color 0.2s;
   white-space: nowrap;
 }
@@ -1070,7 +1107,7 @@ button {
   right: 0;
   bottom: 0;
   z-index: 42;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bottom-nav-bg);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
   height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
@@ -1350,7 +1387,24 @@ button {
   padding: 16px 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+}
+
+.install-alert {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid rgba(45, 79, 53, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.install-intro {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .install-steps-list {
@@ -1366,15 +1420,69 @@ button {
   padding: 12px 14px;
 }
 
+.install-step.is-highlight {
+  border-color: var(--primary);
+  background: var(--surface-warm);
+}
+
 .install-step strong {
   display: block;
   color: var(--primary);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .install-step p {
   margin: 0;
   font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.visual-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+.visual-step-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-icon-chip {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.install-tip {
+  margin: 0 0 10px !important;
+  font-size: 0.84rem !important;
   color: var(--muted);
 }
 
@@ -1384,8 +1492,9 @@ button {
   left: 50%;
   bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 18px);
   transform: translate(-50%, 16px);
-  background: var(--ink);
-  color: #fff;
+  background: #231E18;
+  color: #FAF6F0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -1405,6 +1514,9 @@ button {
 
 /* Responsive Breakpoints */
 @media (min-width: 600px) {
+  .trust-row .dot {
+    display: inline;
+  }
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1416,6 +1528,9 @@ button {
   }
   .form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .install-label-short {
+    display: none;
   }
   .install-label, .cart-btn-label {
     display: inline;

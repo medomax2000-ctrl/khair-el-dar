@@ -1067,9 +1067,57 @@
     // Install guide
     document.getElementById('install-guide-btn').addEventListener('click', () => {
       const overlay = document.getElementById('install-overlay');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      const noteEl = document.getElementById('install-standalone-note');
+      if (noteEl) noteEl.classList.toggle('is-hidden', !isStandalone);
+
+      const iosStep = document.getElementById('install-step-iphone');
+      const androidStep = document.getElementById('install-step-android');
+      const desktopStep = document.getElementById('install-step-desktop');
+      const iosIntro = document.getElementById('install-ios-intro');
+
+      if (iosStep && androidStep && desktopStep) {
+        iosStep.classList.toggle('is-highlight', isIOS || (!isAndroid && !state.deferredPrompt));
+        androidStep.classList.toggle('is-highlight', isAndroid);
+        desktopStep.classList.toggle('is-highlight', !isIOS && !isAndroid);
+      }
+      if (iosIntro) {
+        iosIntro.classList.toggle('is-hidden', isStandalone || isAndroid);
+      }
+
       overlay.classList.remove('is-hidden');
       overlay.setAttribute('aria-hidden', 'false');
     });
+
+    const copyBtn = document.getElementById('copy-app-link-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const shareUrl = location.protocol.startsWith('http')
+          ? `${location.origin}${location.pathname}`
+          : 'https://medomax2000-ctrl.github.io/khair-el-dar/';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('تم نسخ الرابط — افتحه في Safari');
+        } catch (_) {
+          showToast(shareUrl);
+        }
+      });
+    }
 
     document.getElementById('native-install-btn').addEventListener('click', async () => {
       if (!state.deferredPrompt) return;
@@ -1090,7 +1138,9 @@
   // Register Service Worker
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+      }).catch(() => {});
     });
   }
 

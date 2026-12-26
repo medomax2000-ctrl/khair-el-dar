@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>خَير الدار — جبن وقشطة وزبدة بلدي طازجة</title>
   <meta name="description" content="متجر خَير الدار: جبنة إسطنبولي تلاجة وقديم، جبنة طازة بلدي، رومي قديم، كيري، قشطة وزبدة بلدي طبيعية 100%. اطلب الآن عبر واتساب." />
-  <meta name="theme-color" content="#2D4F35" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2D4F35" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="خَير الدار" />
@@ -35,12 +37,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn install-trigger" id="install-guide-btn" aria-label="تثبيت التطبيق" title="تثبيت التطبيق">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12" />
-            <path d="m7 10 5 5 5-5" />
-            <path d="M5 21h14" />
+        <button type="button" class="icon-btn install-trigger" id="install-guide-btn" aria-label="طريقة تثبيت التطبيق" title="طريقة تثبيت التطبيق">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M12 8v8" />
+            <path d="M8 12h8" />
           </svg>
+          <span class="install-label-short">ثبّت</span>
           <span class="install-label">ثبّت التطبيق</span>
         </button>
 
@@ -338,23 +341,58 @@
   <div class="overlay is-hidden" id="install-overlay" aria-hidden="true">
     <div class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
       <div class="drawer-header">
-        <h2 id="install-modal-title">ثبّت تطبيق خَير الدار</h2>
+        <h2 id="install-modal-title">إضافة خَير الدار للشاشة الرئيسية</h2>
         <button type="button" class="close-btn" id="close-install-btn" aria-label="إغلاق">✕</button>
       </div>
       <div class="install-guide-body">
+        <div class="install-alert is-hidden" id="install-standalone-note">
+          التطبيق مثبّت بالفعل على جهازك ويعمل بملء الشاشة.
+        </div>
+
         <div class="install-native-wrap is-hidden" id="install-native-wrap">
           <button type="button" class="btn btn-primary btn-block" id="native-install-btn">تثبيت التطبيق الآن</button>
         </div>
+
+        <p class="install-intro" id="install-ios-intro">
+          على <strong>آيفون</strong>، النظام لا يسمح بتنزيل التطبيق من زر داخل الصفحة — التثبيت يتم من <strong>شريط المتصفح بالأسفل</strong> في 3 خطوات:
+        </p>
+
         <div class="install-steps-list">
-          <div class="install-step">
-            <strong>آيفون (Safari)</strong>
-            <p>اضغط على زر المشاركة في أسفل الشاشة ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+          <div class="install-step is-highlight" id="install-step-iphone">
+            <strong>خطوات الآيفون (Safari أو المتصفح الحالي)</strong>
+            <div class="visual-steps">
+              <div class="visual-step-row">
+                <span class="step-num">1</span>
+                <span class="step-icon-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </span>
+                <span>اضغط <strong>زر القائمة (≡)</strong> داخل شريط العنوان أسفل الشاشة (أو زر <strong>•••</strong>).</span>
+              </div>
+              <div class="visual-step-row">
+                <span class="step-num">2</span>
+                <span class="step-icon-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+                </span>
+                <span>اضغط <strong>«مشاركة / Share»</strong> (مربع وسهم لأعلى).</span>
+              </div>
+              <div class="visual-step-row">
+                <span class="step-num">3</span>
+                <span class="step-icon-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+                </span>
+                <span>اسحب القائمة لتحت واضغط <strong>«إضافة إلى الشاشة الرئيسية»</strong> ثم <strong>«إضافة»</strong>.</span>
+              </div>
+            </div>
+            <p class="install-tip">لو لم يظهر خيار الإضافة، انسخ الرابط بالأسفل وافتحه مباشرة في متصفح <strong>Safari</strong>.</p>
+            <button type="button" class="btn btn-secondary btn-block btn-sm" id="copy-app-link-btn">نسخ رابط التطبيق</button>
           </div>
-          <div class="install-step">
+
+          <div class="install-step" id="install-step-android">
             <strong>أندرويد (Chrome)</strong>
             <p>اضغط على القائمة (⋮) في أعلى المتصفح ثم اختر «تثبيت التطبيق» أو «إضافة للشاشة الرئيسية».</p>
           </div>
-          <div class="install-step">
+
+          <div class="install-step" id="install-step-desktop">
             <strong>سطح المكتب (Chrome / Edge)</strong>
             <p>اضغط على أيقونة التثبيت داخل شريط العنوان لتشغيل المتجر كتطبيق مستقل.</p>
           </div>
