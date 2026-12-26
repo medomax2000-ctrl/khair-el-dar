@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>خَير الدار — ألبان طبيعية طازجة من بيتنا لبيتك</title>
+  <meta name="description" content="متجر خَير الدار لمنتجات الألبان الطبيعية المصنوعة بيتياً يومياً: لبن بلدي طازج، زبادي فخار، جبنة قريش، قشطة، وسمنة بلدي جاموسي." />
+  <meta name="theme-color" content="#2D4F35" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="خَير الدار" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="العودة إلى الرئيسية">
+        <img src="./assets/icon-192.png" alt="شعار خَير الدار" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name" id="header-store-name">خَير الدار</span>
+          <span class="brand-tagline" id="header-store-tagline">ألبان طبيعية طازجة</span>
+        </div>
+      </button>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-link is-active" data-view="shop" id="nav-desktop-shop">المتجر</button>
+        <button type="button" class="nav-link" data-view="orders" id="nav-desktop-orders">طلباتي</button>
+        <button type="button" class="nav-link" data-view="admin" id="nav-desktop-admin">الإدارة</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn install-trigger" id="install-guide-btn" aria-label="تثبيت التطبيق" title="تثبيت التطبيق">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          <span class="install-label">ثبّت التطبيق</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="open-cart-btn" aria-label="فتح سلة المشتريات">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-btn-label">السلة</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Storefront View -->
+    <section class="view is-active" id="view-shop" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="hero-title">جبن وقشطة وزبدة بلدي طازجة كل يوم</h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+              أجود أنواع الجبن الإسطنبولي والطازة والرومي القديم والكيري، مع قشطة وزبدة بلدي طبيعية 100% من بيتنا لبيتك.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="hero-cta-btn">تصفّح المنتجات</button>
+              <a class="btn btn-accent" id="hero-whatsapp-btn" href="https://wa.me/201066055025" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+            </div>
+            <div class="trust-row">
+              <span>طبيعي 100%</span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span>وزن بالطلب (¼ / ½ / 1 كجم)</span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span id="hero-free-delivery-note">توصيل مجاني فوق 300 ج.م</span>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="./assets/quraish.jpg" alt="جبن بلدي وقشطة طازجة من خَير الدار" class="hero-img" />
+          </div>
+        </div>
+
+        <div class="catalog-toolbar" id="catalog-section">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جبنة، إسطنبولي، رومي، كيري، قشطة، زبدة..." autocomplete="off" />
+          </div>
+
+          <div class="category-strip" id="category-strip" role="tablist" aria-label="تصنيفات المنتجات">
+            <button type="button" class="chip is-active" data-category="all" role="tab" aria-selected="true">الكل</button>
+            <button type="button" class="chip" data-category="أجبان" role="tab" aria-selected="false">أجبان</button>
+            <button type="button" class="chip" data-category="قشطة" role="tab" aria-selected="false">قشطة</button>
+            <button type="button" class="chip" data-category="زبدة بلدي" role="tab" aria-selected="false">زبدة بلدي</button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2 id="catalog-heading">منتجاتنا الطازجة</h2>
+          <span class="result-count" id="result-count">8 منتجات</span>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+        <div class="empty-state is-hidden" id="empty-search-state">
+          <p>ملقيناش منتجات مطابقة لبحثك.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">عرض كل المنتجات</button>
+        </div>
+
+        <div class="info-strip">
+          <div class="info-item">
+            <strong>مواعيد التحضير والتوصيل</strong>
+            <span id="store-hours-display">يومياً من 8 صباحاً حتى 9 مساءً</span>
+          </div>
+          <div class="info-item">
+            <strong>طريقة الدفع</strong>
+            <span>الدفع عند الاستلام (كاش أو إنستاباي)</span>
+          </div>
+          <div class="info-item">
+            <strong>طلب سريع</strong>
+            <span>احفظ طلبك أو ابعته مباشرة على واتساب</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders View -->
+    <section class="view" id="view-orders" aria-labelledby="orders-title">
+      <div class="container narrow-container">
+        <div class="page-head">
+          <h1 id="orders-title">طلباتي</h1>
+          <p class="page-subtitle">تابع حالة طلباتك أو أعد طلب أي أوردر بضغطة واحدة.</p>
+        </div>
+        <div class="orders-list" id="customer-orders-list"></div>
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section class="view" id="view-admin" aria-labelledby="admin-title">
+      <div class="container">
+        <div class="page-head">
+          <h1 id="admin-title">إدارة المتجر</h1>
+          <p class="page-subtitle">تابع الطلبات، عدّل الأسعار، وأضف منتجاتك الجديدة بسهولة.</p>
+        </div>
+
+        <div class="admin-stats" id="admin-stats"></div>
+
+        <div class="admin-tabs" role="tablist" aria-label="أقسام الإدارة">
+          <button type="button" class="chip is-active" data-admin-tab="orders" id="admin-tab-orders">الطلبات</button>
+          <button type="button" class="chip" data-admin-tab="products" id="admin-tab-products">المنتجات</button>
+          <button type="button" class="chip" data-admin-tab="settings" id="admin-tab-settings">إعدادات المتجر</button>
+        </div>
+
+        <div class="admin-panel is-active" id="admin-panel-orders">
+          <div class="orders-list" id="admin-orders-list"></div>
+        </div>
+
+        <div class="admin-panel" id="admin-panel-products">
+          <div class="panel-action-bar">
+            <h2>قائمة المنتجات</h2>
+            <button type="button" class="btn btn-primary" id="open-add-product-btn">+ إضافة منتج جديد</button>
+          </div>
+          <div class="admin-product-list" id="admin-product-list"></div>
+        </div>
+
+        <div class="admin-panel" id="admin-panel-settings">
+          <form class="settings-form" id="settings-form">
+            <div class="form-grid">
+              <label class="field">
+                <span>اسم المتجر</span>
+                <input type="text" id="setting-store-name" required />
+              </label>
+              <label class="field">
+                <span>وصف قصير</span>
+                <input type="text" id="setting-store-tagline" required />
+              </label>
+              <label class="field">
+                <span>رقم واتساب لاستقبال الطلبات (مع كود الدولة)</span>
+                <input type="tel" id="setting-whatsapp" placeholder="201000000000" dir="ltr" />
+              </label>
+              <label class="field">
+                <span>ساعات العمل</span>
+                <input type="text" id="setting-hours" />
+              </label>
+              <label class="field">
+                <span>رسوم التوصيل (ج.م)</span>
+                <input type="number" id="setting-delivery-fee" min="0" step="1" required />
+              </label>
+              <label class="field">
+                <span>التوصيل المجاني بداية من (ج.م)</span>
+                <input type="number" id="setting-free-threshold" min="0" step="10" required />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+              <button type="button" class="btn btn-ghost" id="reset-demo-btn">استعادة البيانات الافتراضية</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Bar (shown on < 768px) -->
+  <div class="floating-cart-bar is-hidden" id="floating-cart-bar">
+    <button type="button" class="floating-cart-inner" id="floating-cart-btn">
+      <div class="floating-cart-summary">
+        <span class="floating-count" id="floating-cart-count">0 منتج</span>
+        <strong id="floating-cart-total">0 ج.م</strong>
+      </div>
+      <span class="floating-cta">عرض السلة</span>
+    </button>
+  </div>
+
+  <nav class="bottom-nav" aria-label="التنقل على الهاتف">
+    <button type="button" class="bottom-nav-item is-active" data-view="shop" id="nav-mobile-shop">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>المتجر</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="nav-mobile-cart">
+      <span class="bottom-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="mini-badge" id="mobile-cart-count">0</span>
+      </span>
+      <span>السلة</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="orders" id="nav-mobile-orders">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="2" width="8" height="4" rx="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+        <path d="M12 11h4" /><path d="M12 16h4" />
+        <path d="M8 11h.01" /><path d="M8 16h.01" />
+      </svg>
+      <span>طلباتي</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="admin" id="nav-mobile-admin">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span>الإدارة</span>
+    </button>
+  </nav>
+
+  <!-- Cart Drawer -->
+  <div class="overlay is-hidden" id="cart-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+      <div class="drawer-header">
+        <h2 id="cart-drawer-title">سلة المشتريات</h2>
+        <button type="button" class="close-btn" id="close-cart-btn" aria-label="إغلاق السلة">✕</button>
+      </div>
+      <div class="drawer-body" id="cart-drawer-body"></div>
+      <div class="drawer-footer" id="cart-drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="overlay is-hidden" id="product-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <button type="button" class="close-btn modal-close" id="close-product-btn" aria-label="إغلاق">✕</button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="overlay is-hidden" id="admin-product-overlay" aria-hidden="true">
+    <div class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="admin-product-modal-title">
+      <div class="drawer-header">
+        <h2 id="admin-product-modal-title">إضافة منتج جديد</h2>
+        <button type="button" class="close-btn" id="close-admin-product-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="admin-product-form" class="modal-form">
+        <input type="hidden" id="prod-edit-id" />
+        <label class="field">
+          <span>اسم المنتج</span>
+          <input type="text" id="prod-name" placeholder="مثال: زبدة فلاحي طبيعية" required />
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>التصنيف</span>
+            <select id="prod-category">
+              <option value="أجبان">أجبان</option>
+              <option value="قشطة">قشطة</option>
+              <option value="زبدة بلدي">زبدة بلدي</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>الصورة</span>
+            <select id="prod-image">
+              <option value="quraish">جبنة بيضاء / بلدي</option>
+              <option value="qishta">قشطة / زبدة بيضاء / كيري</option>
+              <option value="ghee">زبدة صفراء / جبنة قديمة</option>
+              <option value="milk">لبن طازج</option>
+              <option value="yogurt">زبادي فخار</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>الحجم / الوحدة</span>
+            <input type="text" id="prod-unit" placeholder="مثال: 500 جم" required />
+          </label>
+          <label class="field">
+            <span>السعر (ج.م)</span>
+            <input type="number" id="prod-price" min="1" step="1" placeholder="65" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>وصف المنتج</span>
+          <textarea id="prod-desc" rows="2" placeholder="وصف مختصر يوضح الطعم وطريقة التحضير..."></textarea>
+        </label>
+        <label class="field">
+          <span>شارة قصيرة (اختياري)</span>
+          <input type="text" id="prod-badge" placeholder="مثال: طازج يومياً" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+          <button type="button" class="btn btn-ghost" id="cancel-admin-product-btn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div class="overlay is-hidden" id="install-overlay" aria-hidden="true">
+    <div class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+      <div class="drawer-header">
+        <h2 id="install-modal-title">ثبّت تطبيق خَير الدار</h2>
+        <button type="button" class="close-btn" id="close-install-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="install-guide-body">
+        <div class="install-native-wrap is-hidden" id="install-native-wrap">
+          <button type="button" class="btn btn-primary btn-block" id="native-install-btn">تثبيت التطبيق الآن</button>
+        </div>
+        <div class="install-steps-list">
+          <div class="install-step">
+            <strong>آيفون (Safari)</strong>
+            <p>اضغط على زر المشاركة في أسفل الشاشة ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+          </div>
+          <div class="install-step">
+            <strong>أندرويد (Chrome)</strong>
+            <p>اضغط على القائمة (⋮) في أعلى المتصفح ثم اختر «تثبيت التطبيق» أو «إضافة للشاشة الرئيسية».</p>
+          </div>
+          <div class="install-step">
+            <strong>سطح المكتب (Chrome / Edge)</strong>
+            <p>اضغط على أيقونة التثبيت داخل شريط العنوان لتشغيل المتجر كتطبيق مستقل.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
