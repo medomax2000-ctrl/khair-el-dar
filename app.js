@@ -114,7 +114,8 @@
     yogurt: './assets/yogurt.jpg',
     quraish: './assets/quraish.jpg',
     qishta: './assets/qishta.jpg',
-    ghee: './assets/ghee.jpg'
+    ghee: './assets/ghee.jpg',
+    romi: './assets/romi.jpg'
   };
 
   const DEFAULT_SETTINGS = {
@@ -163,7 +164,7 @@
       id: 'romi-aged',
       name: 'جبنة رومي قديم',
       category: 'أجبان',
-      image: 'ghee',
+      image: 'romi',
       badge: 'معتّقة أصلية',
       description: 'جبنة رومي قديم متعتقة بعناية بطعم غني ومميز وقوام متماسك مثالية لعشاق الجبنة القديمة.',
       ingredients: 'حليب طبيعي كامل الدسم، ملح، فلفل أسود وتعتيق طبيعي.',
@@ -312,6 +313,13 @@
     deferredPrompt: null,
     isAdminUnlocked: loadAdminSession()
   };
+
+  // Non-destructive migration so returning visitors see the new Romi cheese photo
+  const cachedRomi = state.products.find((p) => p.id === 'romi-aged');
+  if (cachedRomi && cachedRomi.image === 'ghee') {
+    cachedRomi.image = 'romi';
+    saveJSON(STORAGE_KEYS.products, state.products);
+  }
 
   // Toast
   let toastTimer = null;

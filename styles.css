@@ -103,6 +103,63 @@ button {
   max-width: 780px;
 }
 
+/* Top Contact Bar */
+.top-contact-bar {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.top-contact-inner {
+  min-height: 38px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.top-contact-label {
+  opacity: 0.92;
+  font-size: 0.82rem;
+}
+
+.top-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.top-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition: background-color 0.18s, transform 0.14s;
+  white-space: nowrap;
+}
+
+.top-phone-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.top-phone-link:active {
+  transform: scale(0.97);
+}
+
 /* Header */
 .site-header {
   position: sticky;

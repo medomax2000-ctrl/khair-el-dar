@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khair-el-dar-v5';
+const CACHE_NAME = 'khair-el-dar-v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const ASSETS_TO_CACHE = [
   './assets/yogurt.jpg',
   './assets/quraish.jpg',
   './assets/qishta.jpg',
-  './assets/ghee.jpg'
+  './assets/ghee.jpg',
+  './assets/romi.jpg'
 ];
 
 self.addEventListener('install', (event) => {
