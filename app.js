@@ -8,6 +8,107 @@
     settings: 'khair_el_dar_settings_v2'
   };
 
+  const ADMIN_SESSION_KEY = 'khair_el_dar_admin_unlocked_v1';
+  const ADMIN_LOCK_META_KEY = 'khair_el_dar_admin_lock_meta_v1';
+  const ADMIN_PIN_SALT = 'khair-el-dar-admin-v1:';
+  const ADMIN_PIN_HASH = 'ab826dc64d40c424e8933b6d70f5a107a292de088e739313420ea0b3b369e548';
+  const MAX_PIN_ATTEMPTS = 5;
+  const PIN_COOLDOWN_MS = 30 * 1000;
+
+  function normalizeDigits(value) {
+    return String(value ?? '')
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+      .replace(/\D/g, '');
+  }
+
+  function sha256Hex(input) {
+    const str = unescape(encodeURIComponent(String(input)));
+    const words = [];
+    const bitLen = str.length * 8;
+    for (let i = 0; i < str.length; i++) {
+      words[i >> 2] = (words[i >> 2] || 0) | ((str.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8));
+    }
+    words[bitLen >> 5] = (words[bitLen >> 5] || 0) | (0x80 << (24 - (bitLen % 32)));
+    words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
+
+    const k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const ror = (x, n) => (x >>> n) | (x << (32 - n));
+    const w = new Array(64);
+
+    for (let i = 0; i < words.length; i += 16) {
+      for (let t = 0; t < 16; t++) w[t] = words[i + t] || 0;
+      for (let t = 16; t < 64; t++) {
+        const s0 = ror(w[t - 15], 7) ^ ror(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        const s1 = ror(w[t - 2], 17) ^ ror(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let t = 0; t < 64; t++) {
+        const S1 = ror(e, 6) ^ ror(e, 11) ^ ror(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const temp1 = (h + S1 + ch + k[t] + w[t]) | 0;
+        const S0 = ror(a, 2) ^ ror(a, 13) ^ ror(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+      h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+    }
+
+    return [h0, h1, h2, h3, h4, h5, h6, h7]
+      .map((x) => (x >>> 0).toString(16).padStart(8, '0'))
+      .join('');
+  }
+
+  function loadAdminSession() {
+    try {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function saveAdminSession(unlocked) {
+    try {
+      if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+      else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch (_) {}
+  }
+
+  function loadLockMeta() {
+    try {
+      const raw = localStorage.getItem(ADMIN_LOCK_META_KEY);
+      if (!raw) return { attempts: 0, lockedUntil: 0 };
+      const parsed = JSON.parse(raw);
+      return {
+        attempts: Number(parsed.attempts) || 0,
+        lockedUntil: Number(parsed.lockedUntil) || 0
+      };
+    } catch (_) {
+      return { attempts: 0, lockedUntil: 0 };
+    }
+  }
+
+  function saveLockMeta(meta) {
+    try {
+      localStorage.setItem(ADMIN_LOCK_META_KEY, JSON.stringify(meta));
+    } catch (_) {}
+  }
+
   const IMAGE_MAP = {
     milk: './assets/milk.jpg',
     yogurt: './assets/yogurt.jpg',
@@ -208,7 +309,8 @@
     activeCategory: 'all',
     searchQuery: '',
     selectedVariants: {},
-    deferredPrompt: null
+    deferredPrompt: null,
+    isAdminUnlocked: loadAdminSession()
   };
 
   // Toast
@@ -329,12 +431,21 @@
       waBtn.href = `https://wa.me/${cleanPhone}?text=${waText}`;
     }
 
-    document.getElementById('setting-store-name').value = state.settings.storeName;
-    document.getElementById('setting-store-tagline').value = state.settings.storeTagline;
-    document.getElementById('setting-whatsapp').value = state.settings.whatsapp || '';
-    document.getElementById('setting-hours').value = state.settings.hours || '';
-    document.getElementById('setting-delivery-fee').value = state.settings.deliveryFee;
-    document.getElementById('setting-free-threshold').value = state.settings.freeThreshold;
+    if (state.isAdminUnlocked) {
+      document.getElementById('setting-store-name').value = state.settings.storeName;
+      document.getElementById('setting-store-tagline').value = state.settings.storeTagline;
+      document.getElementById('setting-whatsapp').value = state.settings.whatsapp || '';
+      document.getElementById('setting-hours').value = state.settings.hours || '';
+      document.getElementById('setting-delivery-fee').value = state.settings.deliveryFee;
+      document.getElementById('setting-free-threshold').value = state.settings.freeThreshold;
+    } else {
+      document.getElementById('setting-store-name').value = '';
+      document.getElementById('setting-store-tagline').value = '';
+      document.getElementById('setting-whatsapp').value = '';
+      document.getElementById('setting-hours').value = '';
+      document.getElementById('setting-delivery-fee').value = '';
+      document.getElementById('setting-free-threshold').value = '';
+    }
   }
 
   function formatCountLabel(count) {
@@ -770,7 +881,119 @@
     });
   }
 
+  function showPinError(message, shakeCard) {
+    const errEl = document.getElementById('admin-pin-error');
+    const card = document.getElementById('admin-lock-card');
+    if (errEl) {
+      if (message) {
+        errEl.textContent = message;
+        errEl.classList.remove('is-hidden');
+      } else {
+        errEl.textContent = '';
+        errEl.classList.add('is-hidden');
+      }
+    }
+    if (shakeCard && card) {
+      card.classList.remove('is-shake');
+      void card.offsetWidth;
+      card.classList.add('is-shake');
+    }
+  }
+
+  function syncAdminAuthUI() {
+    const lockScreen = document.getElementById('admin-lock-screen');
+    const adminContent = document.getElementById('admin-content');
+    const unlocked = Boolean(state.isAdminUnlocked);
+    if (lockScreen) lockScreen.classList.toggle('is-hidden', unlocked);
+    if (adminContent) adminContent.classList.toggle('is-hidden', !unlocked);
+
+    if (!unlocked) {
+      const statsEl = document.getElementById('admin-stats');
+      const ordersList = document.getElementById('admin-orders-list');
+      const prodList = document.getElementById('admin-product-list');
+      if (statsEl) statsEl.innerHTML = '';
+      if (ordersList) ordersList.innerHTML = '';
+      if (prodList) prodList.innerHTML = '';
+      closeOverlay('admin-product-overlay');
+    }
+    applySettingsToUI();
+  }
+
+  function requireAdminAuth() {
+    if (state.isAdminUnlocked) return true;
+    syncAdminAuthUI();
+    showPinError('أدخل رمز الإدارة أولاً للتحكم في المتجر.', true);
+    switchView('admin');
+    return false;
+  }
+
+  function unlockAdmin(rawPin) {
+    const meta = loadLockMeta();
+    const now = Date.now();
+    if (meta.lockedUntil > now) {
+      const waitSec = Math.ceil((meta.lockedUntil - now) / 1000);
+      showPinError(`تم إيقاف المحاولات مؤقتاً، حاول بعد ${waitSec} ثانية.`, true);
+      return false;
+    }
+
+    const pin = normalizeDigits(rawPin).trim();
+    if (pin.length !== 5) {
+      showPinError('من فضلك أدخل الرمز المكوّن من 5 أرقام.', true);
+      return false;
+    }
+
+    const candidateHash = sha256Hex(ADMIN_PIN_SALT + pin);
+    if (candidateHash !== ADMIN_PIN_HASH) {
+      const attempts = (meta.lockedUntil > 0 && meta.lockedUntil <= now ? 0 : meta.attempts) + 1;
+      if (attempts >= MAX_PIN_ATTEMPTS) {
+        saveLockMeta({ attempts: 0, lockedUntil: now + PIN_COOLDOWN_MS });
+        showPinError(`رمز غير صحيح. تم الإيقاف مؤقتاً لمدة ${PIN_COOLDOWN_MS / 1000} ثانية.`, true);
+      } else {
+        saveLockMeta({ attempts, lockedUntil: 0 });
+        const left = MAX_PIN_ATTEMPTS - attempts;
+        showPinError(`رمز الإدارة غير صحيح (متبقي ${left} ${left === 1 ? 'محاولة' : 'محاولات'}).`, true);
+      }
+      return false;
+    }
+
+    saveLockMeta({ attempts: 0, lockedUntil: 0 });
+    state.isAdminUnlocked = true;
+    saveAdminSession(true);
+    const pinInput = document.getElementById('admin-pin-input');
+    if (pinInput) {
+      pinInput.value = '';
+      pinInput.type = 'password';
+    }
+    showPinError('', false);
+    syncAdminAuthUI();
+    renderAdmin();
+    showToast('تم فتح لوحة الإدارة بنجاح');
+    return true;
+  }
+
+  function lockAdmin(showMessage) {
+    state.isAdminUnlocked = false;
+    saveAdminSession(false);
+    const pinInput = document.getElementById('admin-pin-input');
+    if (pinInput) {
+      pinInput.value = '';
+      pinInput.type = 'password';
+    }
+    showPinError('', false);
+    syncAdminAuthUI();
+    if (showMessage) {
+      showToast('تم قفل لوحة الإدارة');
+    }
+  }
+
   function renderAdmin() {
+    syncAdminAuthUI();
+    if (!state.isAdminUnlocked) {
+      const pinInput = document.getElementById('admin-pin-input');
+      if (pinInput) setTimeout(() => pinInput.focus(), 60);
+      return;
+    }
+
     const totalSales = state.orders.reduce((s, o) => s + Number(o.total || 0), 0);
     const activeOrders = state.orders.filter((o) => o.status !== 'done').length;
     const availProducts = state.products.filter((p) => p.available).length;
@@ -791,6 +1014,7 @@
 
     ordersList.querySelectorAll('[data-order-status]').forEach((sel) => {
       sel.addEventListener('change', () => {
+        if (!requireAdminAuth()) return;
         const order = state.orders.find((o) => o.id === sel.dataset.orderStatus);
         if (!order) return;
         order.status = sel.value;
@@ -825,6 +1049,7 @@
 
     prodList.querySelectorAll('[data-prod-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (!requireAdminAuth()) return;
         const p = state.products.find((x) => x.id === btn.dataset.prodToggle);
         if (!p) return;
         p.available = !p.available;
@@ -836,11 +1061,15 @@
     });
 
     prodList.querySelectorAll('[data-prod-edit]').forEach((btn) => {
-      btn.addEventListener('click', () => openAdminProductModal(btn.dataset.prodEdit));
+      btn.addEventListener('click', () => {
+        if (!requireAdminAuth()) return;
+        openAdminProductModal(btn.dataset.prodEdit);
+      });
     });
 
     prodList.querySelectorAll('[data-prod-delete]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (!requireAdminAuth()) return;
         const id = btn.dataset.prodDelete;
         state.products = state.products.filter((x) => x.id !== id);
         saveJSON(STORAGE_KEYS.products, state.products);
@@ -852,6 +1081,7 @@
   }
 
   function openAdminProductModal(editId) {
+    if (!requireAdminAuth()) return;
     const title = document.getElementById('admin-product-modal-title');
     const idInput = document.getElementById('prod-edit-id');
     const nameInput = document.getElementById('prod-name');
@@ -980,9 +1210,51 @@
       }
     });
 
+    // Admin lock controls
+    const pinForm = document.getElementById('admin-pin-form');
+    const pinInput = document.getElementById('admin-pin-input');
+    const pinToggle = document.getElementById('admin-pin-toggle');
+    const pinBack = document.getElementById('admin-pin-back');
+    const lockBtn = document.getElementById('admin-lock-btn');
+
+    if (pinInput) {
+      pinInput.addEventListener('input', () => {
+        const cleaned = normalizeDigits(pinInput.value).slice(0, 5);
+        if (pinInput.value !== cleaned) pinInput.value = cleaned;
+        showPinError('', false);
+      });
+    }
+
+    if (pinToggle && pinInput) {
+      pinToggle.addEventListener('click', () => {
+        const showing = pinInput.type === 'text';
+        pinInput.type = showing ? 'password' : 'text';
+        pinInput.focus();
+      });
+    }
+
+    if (pinForm && pinInput) {
+      pinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        unlockAdmin(pinInput.value);
+      });
+    }
+
+    if (pinBack) {
+      pinBack.addEventListener('click', () => {
+        showPinError('', false);
+        switchView('shop');
+      });
+    }
+
+    if (lockBtn) {
+      lockBtn.addEventListener('click', () => lockAdmin(true));
+    }
+
     // Admin tabs
     document.querySelectorAll('[data-admin-tab]').forEach((tab) => {
       tab.addEventListener('click', () => {
+        if (!requireAdminAuth()) return;
         state.activeAdminTab = tab.dataset.adminTab;
         document.querySelectorAll('[data-admin-tab]').forEach((t) => t.classList.toggle('is-active', t === tab));
         document.querySelectorAll('.admin-panel').forEach((p) => p.classList.remove('is-active'));
@@ -990,10 +1262,14 @@
       });
     });
 
-    document.getElementById('open-add-product-btn').addEventListener('click', () => openAdminProductModal(null));
+    document.getElementById('open-add-product-btn').addEventListener('click', () => {
+      if (!requireAdminAuth()) return;
+      openAdminProductModal(null);
+    });
 
     document.getElementById('admin-product-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!requireAdminAuth()) return;
       const editId = document.getElementById('prod-edit-id').value;
       const name = document.getElementById('prod-name').value.trim();
       const category = document.getElementById('prod-category').value;
@@ -1038,6 +1314,7 @@
 
     document.getElementById('settings-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!requireAdminAuth()) return;
       state.settings = {
         storeName: document.getElementById('setting-store-name').value.trim() || DEFAULT_SETTINGS.storeName,
         storeTagline: document.getElementById('setting-store-tagline').value.trim() || DEFAULT_SETTINGS.storeTagline,
@@ -1052,6 +1329,7 @@
     });
 
     document.getElementById('reset-demo-btn').addEventListener('click', () => {
+      if (!requireAdminAuth()) return;
       state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
       state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
       state.orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
@@ -1146,6 +1424,7 @@
 
   // Boot
   applySettingsToUI();
+  syncAdminAuthUI();
   bindEvents();
   renderProducts();
   updateCartIndicators();
