@@ -11,7 +11,7 @@
   const ADMIN_SESSION_KEY = 'khair_el_dar_admin_unlocked_v1';
   const ADMIN_LOCK_META_KEY = 'khair_el_dar_admin_lock_meta_v1';
   const ADMIN_PIN_SALT = 'khair-el-dar-admin-v1:';
-  const ADMIN_PIN_HASH = 'ab826dc64d40c424e8933b6d70f5a107a292de088e739313420ea0b3b369e548';
+  const ADMIN_PIN_HASH = 'b1f2998b404b68b27b418e46a99b0d5ed3424a536825f69a5c52f0815c4712fd';
   const MAX_PIN_ATTEMPTS = 5;
   const PIN_COOLDOWN_MS = 30 * 1000;
 
@@ -937,8 +937,8 @@
     }
 
     const pin = normalizeDigits(rawPin).trim();
-    if (pin.length !== 5) {
-      showPinError('من فضلك أدخل الرمز المكوّن من 5 أرقام.', true);
+    if (pin.length !== 6) {
+      showPinError('من فضلك أدخل الرمز المكوّن من 6 أرقام.', true);
       return false;
     }
 
@@ -1219,7 +1219,7 @@
 
     if (pinInput) {
       pinInput.addEventListener('input', () => {
-        const cleaned = normalizeDigits(pinInput.value).slice(0, 5);
+        const cleaned = normalizeDigits(pinInput.value).slice(0, 6);
         if (pinInput.value !== cleaned) pinInput.value = cleaned;
         showPinError('', false);
       });

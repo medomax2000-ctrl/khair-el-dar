@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khair-el-dar-v4';
+const CACHE_NAME = 'khair-el-dar-v5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
