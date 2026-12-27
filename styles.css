@@ -812,6 +812,26 @@ button {
   color: var(--muted);
 }
 
+.info-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 2px;
+}
+
+.info-phone-link {
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.info-phone-link:hover {
+  text-decoration: underline;
+}
+
 /* Empty State */
 .empty-state {
   text-align: center;
@@ -1728,7 +1748,7 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .info-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .admin-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1747,6 +1767,9 @@ button {
 @media (min-width: 820px) {
   body {
     padding-bottom: 48px;
+  }
+  .info-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .desktop-nav {
     display: flex;

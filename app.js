@@ -115,7 +115,9 @@
     quraish: './assets/quraish.jpg',
     qishta: './assets/qishta.jpg',
     ghee: './assets/ghee.jpg',
-    romi: './assets/romi.jpg'
+    romi: './assets/romi.jpg',
+    istanbulFresh: './assets/istanbul-fresh.jpg',
+    istanbulAged: './assets/istanbul-aged.jpg'
   };
 
   const DEFAULT_SETTINGS = {
@@ -132,7 +134,7 @@
       id: 'istanbul-fresh',
       name: 'جبنة إسطنبولي تلاجة',
       category: 'أجبان',
-      image: 'quraish',
+      image: 'istanbulFresh',
       badge: 'طازة وناعمة',
       description: 'جبنة إسطنبولي تلاجة بيضاء بملح مظبوط وقوام كريمي متماسك، مناسبة للفطار والسندوتشات اليومية.',
       ingredients: 'حليب طبيعي، ملح خفيف، منفحة طبيعية.',
@@ -180,7 +182,7 @@
       id: 'istanbul-aged',
       name: 'جبنة إسطنبولي قديم',
       category: 'أجبان',
-      image: 'quraish',
+      image: 'istanbulAged',
       badge: 'طعم زمان',
       description: 'جبنة إسطنبولي قديم حادقة ومظبوطة بنكهة أصلية محبوبة على السفرة المصرية.',
       ingredients: 'حليب طبيعي، ملح، وتخزين وتعتيق بيتي.',
@@ -314,10 +316,24 @@
     isAdminUnlocked: loadAdminSession()
   };
 
-  // Non-destructive migration so returning visitors see the new Romi cheese photo
+  // Non-destructive migration so returning visitors see the new Romi and Istanbuli cheese photos
+  let migratedProducts = false;
   const cachedRomi = state.products.find((p) => p.id === 'romi-aged');
   if (cachedRomi && cachedRomi.image === 'ghee') {
     cachedRomi.image = 'romi';
+    migratedProducts = true;
+  }
+  const cachedIstanbulFresh = state.products.find((p) => p.id === 'istanbul-fresh');
+  if (cachedIstanbulFresh && cachedIstanbulFresh.image === 'quraish') {
+    cachedIstanbulFresh.image = 'istanbulFresh';
+    migratedProducts = true;
+  }
+  const cachedIstanbulAged = state.products.find((p) => p.id === 'istanbul-aged');
+  if (cachedIstanbulAged && cachedIstanbulAged.image === 'quraish') {
+    cachedIstanbulAged.image = 'istanbulAged';
+    migratedProducts = true;
+  }
+  if (migratedProducts) {
     saveJSON(STORAGE_KEYS.products, state.products);
   }
 
