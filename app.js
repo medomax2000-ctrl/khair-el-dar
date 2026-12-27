@@ -116,8 +116,8 @@
     qishta: './assets/qishta.jpg',
     ghee: './assets/ghee.jpg',
     romi: './assets/romi.jpg',
-    istanbulFresh: './assets/istanbul-fresh.jpg',
-    istanbulAged: './assets/istanbul-aged.jpg'
+    istanbulFresh: './assets/istanbul-fresh.jpg?v=8',
+    istanbulAged: './assets/istanbul-aged.jpg?v=8'
   };
 
   const DEFAULT_SETTINGS = {

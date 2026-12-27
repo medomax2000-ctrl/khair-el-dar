@@ -1,9 +1,9 @@
-const CACHE_NAME = 'khair-el-dar-v7';
+const CACHE_NAME = 'khair-el-dar-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=8',
+  './app.js?v=8',
   './manifest.json',
   './assets/icon-192.png',
   './assets/icon-512.png',
@@ -14,8 +14,8 @@ const ASSETS_TO_CACHE = [
   './assets/qishta.jpg',
   './assets/ghee.jpg',
   './assets/romi.jpg',
-  './assets/istanbul-fresh.jpg',
-  './assets/istanbul-aged.jpg'
+  './assets/istanbul-fresh.jpg?v=8',
+  './assets/istanbul-aged.jpg?v=8'
 ];
 
 self.addEventListener('install', (event) => {
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
 
   if (isCodeOrDoc) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
